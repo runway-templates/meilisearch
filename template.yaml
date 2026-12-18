@@ -4,7 +4,7 @@ kind: Template
 
 metadata:
   name: meilisearch
-  version: 0.2.0
+  version: 0.3.0
   displayName: Meilisearch
   description: |
     Open-source search engine with typo tolerance, filtering, faceting, and
@@ -22,12 +22,12 @@ metadata:
 inputs:
   image_tag:
     type: string
-    default: "v1.53"
-    enum: ["v1.53", "v1.52", "v1.51"]
+    default: "v1.60"
+    enum: ["v1.60", "v1.59", "v1.58", "v1.57", "v1.56", "v1.55", "v1.54", "v1.53", "v1.52", "v1.51"]
     description: |
       Meilisearch version — the 'v' prefix is upstream's convention. The index
-      format is tied to the version that wrote it, so a downgrade needs a dump
-      and restore.
+      format is tied to the version that wrote it. Upgrades migrate it on
+      start; a downgrade needs a dump and restore.
 
   environment:
     type: string
@@ -60,6 +60,9 @@ services:
       MEILI_DB_PATH: "/meili_data/data.ms"
       MEILI_DUMP_DIR: "/meili_data/dumps"
       MEILI_SNAPSHOT_DIR: "/meili_data/snapshots"
+
+      # Without it, a newer version refuses to start on an older index.
+      MEILI_UPGRADE_DB: "true"
 
       MEILI_MASTER_KEY:
         value: "${{ runway.secret(64) }}"
